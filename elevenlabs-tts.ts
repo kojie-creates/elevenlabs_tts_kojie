@@ -4,7 +4,14 @@
 // @ts-ignore - Node built-ins are provided by the Pi runtime.
 import { spawn, type ChildProcess } from "node:child_process";
 // @ts-ignore - Node built-ins are provided by the Pi runtime.
-import { mkdirSync, readFileSync, existsSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  readFileSync,
+  existsSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 // @ts-ignore - Node built-ins are provided by the Pi runtime.
 import { homedir, tmpdir } from "node:os";
 // @ts-ignore - Node built-ins are provided by the Pi runtime.
@@ -40,6 +47,8 @@ const CONFIG = {
     envWithFallback("ELEVENLABS_SIMILARITY_BOOST") ?? 0.75,
   ),
   style: Number(envWithFallback("ELEVENLABS_STYLE") ?? 0),
+  version: envWithFallback("ELEVENLABS_VERSION") ?? "v1",
+  mode: envWithFallback("ELEVENLABS_MODE") ?? "text-to-speech",
   useSpeakerBoost:
     (envWithFallback("ELEVENLABS_USE_SPEAKER_BOOST") ?? "true") !== "false",
 };
@@ -150,7 +159,7 @@ export default function (pi: any) {
     await lock(signal);
     if (signal.aborted) return;
     const res = await fetch(
-      `${CONFIG.apiBase}/v1/text-to-speech/${voiceId}/stream?output_format=${CONFIG.outputFormat}`,
+      `${CONFIG.apiBase}/${CONFIG.version}/${CONFIG.mode}/${voiceId}/stream?output_format=${CONFIG.outputFormat}`,
       {
         method: "POST",
         signal,
