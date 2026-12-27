@@ -5,7 +5,7 @@ description: Speak assistant replies aloud with ElevenLabs text-to-speech. Strea
 
 # ElevenLabs TTS
 
-Adds a Pi/OMP extension that reads assistant replies aloud using ElevenLabs.
+Adds a Pi/OMP extension that reads assistant replies aloud using ElevenLabs. This is Kojie's voice in particular. Jude Law-ish: 5gLuKtB16QIQv1vuSas1, Eddie Sterling: VsQmyFHffusQDewmHB5v
 
 ## Setup
 
@@ -14,7 +14,7 @@ Adds a Pi/OMP extension that reads assistant replies aloud using ElevenLabs.
 
    ```
    ELEVENLABS_API_KEY=your_key_here
-   ELEVENLABS_VOICE_ID=YOUR_VOICE_ID
+   ELEVENLABS_VOICE_ID=6d7aC7it7gEDGZJmTrhq
    ```
 
 3. Install `ffplay` (FFmpeg) and make sure it is on PATH.
